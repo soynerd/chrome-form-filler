@@ -1,0 +1,301 @@
+:root {
+  color-scheme: light dark;
+  --ff-bg: #f6f8fb;
+  --ff-surface: #ffffff;
+  --ff-surface-2: #f0f4f9;
+  --ff-border: #dbe3ee;
+  --ff-border-strong: #c4d0e0;
+  --ff-text: #0f172a;
+  --ff-text-muted: #475569;
+  --ff-text-subtle: #64748b;
+  --ff-primary: #2563eb;
+  --ff-primary-hover: #1d4ed8;
+  --ff-primary-soft: #eff6ff;
+  --ff-accent: #0f766e;
+  --ff-accent-soft: #f0fdfa;
+  --ff-success: #047857;
+  --ff-success-bg: #ecfdf5;
+  --ff-warn: #b45309;
+  --ff-warn-bg: #fffbeb;
+  --ff-danger: #b91c1c;
+  --ff-danger-bg: #fef2f2;
+  --ff-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ff-shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --ff-radius-sm: 8px;
+  --ff-radius-md: 12px;
+  --ff-radius-lg: 16px;
+  --ff-focus: 0 0 0 3px rgba(37, 99, 235, 0.28);
+  --ff-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ff-bg: #0b1120;
+    --ff-surface: #111827;
+    --ff-surface-2: #1e293b;
+    --ff-border: #273449;
+    --ff-border-strong: #3b4b66;
+    --ff-text: #f1f5f9;
+    --ff-text-muted: #cbd5e1;
+    --ff-text-subtle: #94a3b8;
+    --ff-primary: #3b82f6;
+    --ff-primary-hover: #60a5fa;
+    --ff-primary-soft: rgba(59, 130, 246, 0.14);
+    --ff-accent: #2dd4bf;
+    --ff-accent-soft: rgba(45, 212, 191, 0.12);
+    --ff-success: #34d399;
+    --ff-success-bg: rgba(16, 185, 129, 0.14);
+    --ff-warn: #fbbf24;
+    --ff-warn-bg: rgba(245, 158, 11, 0.14);
+    --ff-danger: #f87171;
+    --ff-danger-bg: rgba(239, 68, 68, 0.15);
+    --ff-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ff-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    --ff-focus: 0 0 0 3px rgba(96, 165, 250, 0.35);
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--ff-font);
+  background: var(--ff-bg);
+  color: var(--ff-text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ff-focus);
+}
+
+.ff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--ff-radius-sm);
+  border: 1px solid var(--ff-border);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 80ms ease;
+  white-space: nowrap;
+}
+
+.ff-btn:hover:not(:disabled) {
+  background: var(--ff-surface-2);
+  border-color: var(--ff-border-strong);
+}
+
+.ff-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.ff-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ff-btn-primary {
+  background: linear-gradient(135deg, #2563eb, #0f766e);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.ff-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: linear-gradient(135deg, #1d4ed8, #0d9488);
+  border-color: transparent;
+}
+
+.ff-btn-danger {
+  background: var(--ff-danger-bg);
+  color: var(--ff-danger);
+  border-color: transparent;
+}
+
+.ff-btn-danger:hover:not(:disabled) {
+  border-color: var(--ff-danger);
+}
+
+.ff-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ff-text-muted);
+}
+
+.ff-btn-ghost:hover:not(:disabled) {
+  background: var(--ff-surface-2);
+  color: var(--ff-text);
+}
+
+.ff-btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.ff-input, .ff-select, .ff-textarea {
+  width: 100%;
+  padding: 8px 11px;
+  border-radius: var(--ff-radius-sm);
+  border: 1px solid var(--ff-border);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  font-size: 13px;
+  transition: border-color 140ms ease;
+}
+
+.ff-input:hover, .ff-select:hover, .ff-textarea:hover {
+  border-color: var(--ff-border-strong);
+}
+
+.ff-input:focus, .ff-select:focus, .ff-textarea:focus {
+  border-color: var(--ff-primary);
+  outline: none;
+  box-shadow: var(--ff-focus);
+}
+
+.ff-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.ff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.ff-badge-success {
+  background: var(--ff-success-bg);
+  color: var(--ff-success);
+}
+
+.ff-badge-warn {
+  background: var(--ff-warn-bg);
+  color: var(--ff-warn);
+}
+
+.ff-badge-danger {
+  background: var(--ff-danger-bg);
+  color: var(--ff-danger);
+}
+
+.ff-badge-info {
+  background: var(--ff-primary-soft);
+  color: var(--ff-primary);
+}
+
+.ff-badge-neutral {
+  background: var(--ff-surface-2);
+  color: var(--ff-text-muted);
+}
+
+.ff-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ff-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.ff-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ff-border-strong);
+  transition: background 160ms ease;
+  cursor: pointer;
+}
+
+.ff-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms ease;
+}
+
+.ff-switch input:checked + .ff-switch-track {
+  background: linear-gradient(135deg, #2563eb, #0f766e);
+}
+
+.ff-switch input:checked + .ff-switch-track::after {
+  transform: translateX(16px);
+}
+
+.ff-switch input:focus-visible + .ff-switch-track {
+  box-shadow: var(--ff-focus);
+}
+
+.ff-switch input:disabled + .ff-switch-track {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ff-alert {
+  padding: 10px 12px;
+  border-radius: var(--ff-radius-sm);
+  font-size: 12.5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+
+.ff-alert-info {
+  background: var(--ff-primary-soft);
+  color: var(--ff-text);
+  border-color: rgba(37, 99, 235, 0.22);
+}
+
+.ff-alert-warn {
+  background: var(--ff-warn-bg);
+  color: var(--ff-text);
+  border-color: rgba(180, 83, 9, 0.24);
+}
+
+.ff-alert-danger {
+  background: var(--ff-danger-bg);
+  color: var(--ff-text);
+  border-color: rgba(185, 28, 28, 0.25);
+}
+
+.ff-alert-success {
+  background: var(--ff-success-bg);
+  color: var(--ff-text);
+  border-color: rgba(4, 120, 87, 0.25);
+}
