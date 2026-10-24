@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multi-Step SPA Application</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 24px auto; padding: 0 16px; }
+    .step { border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin-top: 10px; }
+    input { width: 100%; max-width: 380px; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; }
+    button { margin-top: 12px; margin-right: 8px; padding: 8px 14px; border-radius: 6px; border: none; background: #2563eb; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Multi-Step Synthetic Flow</h1>
+  <div id="flow-root"></div>
+  <script>
+    const root = document.getElementById('flow-root');
+    let step = 1;
+    function render() {
+      if (step === 1) {
+        root.innerHTML = '<div class="step" role="form"><h2>Step 1: Contact</h2><label for="s1-name">Full Name</label><input id="s1-name" type="text" autocomplete="name" /><label for="s1-email">Email</label><input id="s1-email" type="email" /><label for="s1-port">Personal portfolio website</label><input id="s1-port" type="url" /><div><button type="button" id="next-btn">Next</button></div></div>';
+        document.getElementById('next-btn').onclick = () => { step = 2; history.pushState({}, '', '#step-2'); render(); };
+      } else if (step === 2) {
+        root.innerHTML = '<div class="step" role="form"><h2>Step 2: Preferences</h2><label for="s2-office">Preferred office location</label><input id="s2-office" type="text" /><label for="s2-mode">Work mode preference</label><input id="s2-mode" type="text" /><div><button type="button" id="submit-spa">Submit application</button></div></div>';
+        document.getElementById('submit-spa').onclick = () => {
+          step = 3;
+          root.innerHTML = '<div role="status"><h2>Application submitted</h2><p>Thank you for applying to our synthetic multi-step flow.</p></div>';
+        };
+      }
+    }
+    render();
+  </script>
+</body>
+</html>

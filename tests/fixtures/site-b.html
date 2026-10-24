@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Synthetic Job Application — Site B (Cross-Origin Reuse)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 24px auto; padding: 0 16px; color: #0f172a; }
+    form { border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+    input { width: 100%; max-width: 400px; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 14px; padding: 9px 16px; border-radius: 6px; border: none; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Unfamiliar Application Portal (Origin B)</h1>
+  <form id="site-b-form" action="/submitted" method="get">
+    <label for="b-name">Full Name</label>
+    <input id="b-name" type="text" autocomplete="name" />
+
+    <label for="b-email">Email</label>
+    <input id="b-email" type="email" autocomplete="email" />
+
+    <label for="b-portfolio">Personal portfolio website</label>
+    <input id="b-portfolio" type="url" />
+
+    <label for="b-generic-web">Website</label>
+    <input id="b-generic-web" type="url" />
+
+    <label for="b-office">Preferred office location</label>
+    <input id="b-office" type="text" />
+
+    <button type="submit">Apply</button>
+  </form>
+</body>
+</html>

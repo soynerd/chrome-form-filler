@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mutation-Heavy Performance Fixture</title>
+</head>
+<body>
+  <h1>Mutation-Heavy Form Benchmark</h1>
+  <form id="big-form"></form>
+  <div id="noise-stream"></div>
+  <script>
+    const form = document.getElementById('big-form');
+    for (let i = 0; i < 120; i++) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `<label for="bf_${i}">Field ${i}</label><input id="bf_${i}" type="text" />`;
+      form.appendChild(wrap);
+    }
+    const nameLabel = document.createElement('label');
+    nameLabel.htmlFor = 'bf_name';
+    nameLabel.textContent = 'Full Name';
+    const nameInput = document.createElement('input');
+    nameInput.id = 'bf_name';
+    nameInput.autocomplete = 'name';
+    form.appendChild(nameLabel);
+    form.appendChild(nameInput);
+
+    const noise = document.getElementById('noise-stream');
+    let ticks = 0;
+    const interval = setInterval(() => {
+      const span = document.createElement('span');
+      span.textContent = `tick-${ticks++} `;
+      noise.appendChild(span);
+      if (ticks > 40) clearInterval(interval);
+    }, 50);
+  </script>
+</body>
+</html>

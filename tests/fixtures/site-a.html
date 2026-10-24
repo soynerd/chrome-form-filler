@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Synthetic Job Application — Site A</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 16px; color: #0f172a; }
+    section, fieldset { border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 18px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; max-width: 420px; padding: 8px; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+    .trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+    button { margin-top: 12px; padding: 9px 16px; border-radius: 6px; border: none; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Synthetic Application Portal (Origin A)</h1>
+  <p>Local test fixture only. Never sends real applications.</p>
+
+  <form id="app-form" action="/submitted" method="get">
+    <section>
+      <h2>Contact Information</h2>
+      <label for="full-name">Full Name *</label>
+      <input id="full-name" name="fullName" type="text" autocomplete="name" required />
+
+      <label for="email">Email Address *</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+
+      <label for="phone">Phone Number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" />
+
+      <label for="prefilled-city">City</label>
+      <input id="prefilled-city" name="city" type="text" value="Prefilled City" />
+
+      <label for="postal">Postal Code</label>
+      <input id="postal" name="postalCode" type="text" autocomplete="postal-code" />
+
+      <label for="country">Country</label>
+      <select id="country" name="country" autocomplete="country">
+        <option value="">Please select</option>
+        <option value="IN">India</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+      </select>
+
+      <label for="portfolio">Personal portfolio website</label>
+      <input id="portfolio" name="portfolio" type="url" />
+
+      <label for="ambig-web">Website</label>
+      <input id="ambig-web" name="website" type="url" />
+
+      <label for="emp-web">Employer website</label>
+      <input id="emp-web" name="employerWebsite" type="url" />
+
+      <label for="office-pref">Preferred office location</label>
+      <input id="office-pref" name="officePreference" type="text" />
+
+      <label for="ac-off">Internal tracking note</label>
+      <input id="ac-off" name="trackingNote" type="text" autocomplete="off" />
+
+      <input class="trap" type="text" name="honeypot_url" tabindex="-1" aria-hidden="true" />
+    </section>
+
+    <section>
+      <h2>Work Experience (most recent first)</h2>
+      <fieldset data-employment-index="0">
+        <legend>Employer 1</legend>
+        <label for="emp1-co">Company Name</label>
+        <input id="emp1-co" name="emp1_company" type="text" />
+        <label for="emp1-title">Job Title</label>
+        <input id="emp1-title" name="emp1_title" type="text" />
+        <label for="emp1-start">Start Date</label>
+        <input id="emp1-start" name="emp1_start" type="month" />
+        <label for="emp1-end">End Date</label>
+        <input id="emp1-end" name="emp1_end" type="month" />
+      </fieldset>
+      <fieldset data-employment-index="1">
+        <legend>Employer 2</legend>
+        <label for="emp2-co">Company Name</label>
+        <input id="emp2-co" name="emp2_company" type="text" />
+        <label for="emp2-title">Job Title</label>
+        <input id="emp2-title" name="emp2_title" type="text" />
+        <label for="emp2-start">Start Date</label>
+        <input id="emp2-start" name="emp2_start" type="month" />
+        <label for="emp2-end">End Date</label>
+        <input id="emp2-end" name="emp2_end" type="month" />
+      </fieldset>
+    </section>
+
+    <section>
+      <h2>Sensitive & Protected Fields (Must Stay Untouched)</h2>
+      <label for="ssn">Social Security Number (SSN)</label>
+      <input id="ssn" name="ssn" type="text" />
+      <label for="visa">Will you require visa sponsorship?</label>
+      <input id="visa" name="visa" type="text" />
+      <label for="salary">Expected salary</label>
+      <input id="salary" name="salary" type="text" />
+      <label for="cover">Cover letter</label>
+      <textarea id="cover" name="coverLetter"></textarea>
+      <label for="resume">Resume upload</label>
+      <input id="resume" name="resume" type="file" />
+      <label><input id="terms" type="checkbox" required /> I agree to the Terms and Conditions</label>
+    </section>
+
+    <button type="submit">Submit application</button>
+  </form>
+
+  <section>
+    <h2>Open & Closed Shadow DOM</h2>
+    <div id="open-shadow-host"></div>
+    <div id="closed-shadow-host"></div>
+  </section>
+
+  <section>
+    <h2>Dynamic Modal Trigger</h2>
+    <button type="button" id="open-modal-btn">Open delayed modal</button>
+    <div id="modal-root"></div>
+  </section>
+
+  <section>
+    <h2>Third-party Embedded Frame</h2>
+    <iframe id="third-party-frame" src="http://127.0.0.1:4174/embed-frame.html" width="100%" height="220" title="Embedded ATS Frame"></iframe>
+  </section>
+
+  <script>
+    const openHost = document.getElementById('open-shadow-host');
+    const openRoot = openHost.attachShadow({ mode: 'open' });
+    openRoot.innerHTML = '<form><label for="sh-email">Email</label><input id="sh-email" type="email" /><label for="sh-zip">Postal Code</label><input id="sh-zip" type="text" /></form>';
+
+    const closedHost = document.getElementById('closed-shadow-host');
+    const closedRoot = closedHost.attachShadow({ mode: 'closed' });
+    closedRoot.innerHTML = '<form><label for="cl-name">Full Name</label><input id="cl-name" type="text" /></form>';
+
+    document.getElementById('open-modal-btn').addEventListener('click', () => {
+      const root = document.getElementById('modal-root');
+      setTimeout(() => {
+        root.innerHTML = '<div role="dialog" aria-modal="true" style="border:2px solid #2563eb;padding:14px;border-radius:8px;margin-top:10px;"><h3>Quick Modal Form</h3><label for="m-first">First Name</label><input id="m-first" type="text" /><label for="m-last">Last Name</label><input id="m-last" type="text" /><label for="m-gh">GitHub URL</label><input id="m-gh" type="url" /></div>';
+      }, 200);
+    });
+  </script>
+</body>
+</html>
